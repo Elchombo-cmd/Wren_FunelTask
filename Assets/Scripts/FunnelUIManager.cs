@@ -3,16 +3,17 @@ using UnityEngine.UI;
 
 public class FunnelUIManager : MonoBehaviour
 {
-    public FunnelGenerator funnel;
+    public CreateFunnel funnel;
 
     [Header("UIElements")]
     public Canvas Canvas;
 
     [Header("Sliders")]
     public Slider topRadiusSlider;
+    public Slider ConnectionRadiusSlider;
     public Slider bottomRadiusSlider;
-    public Slider coneHeightSlider;
-    public Slider tubeHeightSlider;
+    public Slider cy1_HeightSlider;
+    public Slider cy2_HeightSlider;
     public Slider thicknessSlider;
     public Slider segmentsSlider;
     public Slider textureScaleSlider;
@@ -24,22 +25,24 @@ public class FunnelUIManager : MonoBehaviour
     void Start()
     {
         // Initialize slider values
-        topRadiusSlider.value = funnel.topRadius;
-        bottomRadiusSlider.value = funnel.bottomRadius;
-        coneHeightSlider.value = funnel.coneHeight;
-        tubeHeightSlider.value = funnel.tubeHeight;
+        topRadiusSlider.value = funnel.cy1_topDiameter;
+        ConnectionRadiusSlider.value = funnel.ConnectionDiameter;
+        bottomRadiusSlider.value = funnel.cy2_bottomDiameter;
+        cy1_HeightSlider.value = funnel.cy1_height;
+        cy2_HeightSlider.value = funnel.cy2_height;
         thicknessSlider.value = funnel.thickness;
         segmentsSlider.value = funnel.segments;
-        textureScaleSlider.value = funnel.textureScale;
+        //textureScaleSlider.value = funnel.textureScale;
 
         // Add listeners
         topRadiusSlider.onValueChanged.AddListener(OnTopRadiusChanged);
+        ConnectionRadiusSlider.onValueChanged.AddListener(OnConnectionRadiusChanged);
         bottomRadiusSlider.onValueChanged.AddListener(OnBottomRadiusChanged);
-        coneHeightSlider.onValueChanged.AddListener(OnConeHeightChanged);
-        tubeHeightSlider.onValueChanged.AddListener(OnTubeHeightChanged);
+        cy1_HeightSlider.onValueChanged.AddListener(Oncy1_HeightChanged);
+        cy2_HeightSlider.onValueChanged.AddListener(Oncy2_HeightChanged);
         thicknessSlider.onValueChanged.AddListener(OnThicknessChanged);
         segmentsSlider.onValueChanged.AddListener(OnSegmentsChanged);
-        textureScaleSlider.onValueChanged.AddListener(OnTextureScaleChanged);
+        //textureScaleSlider.onValueChanged.AddListener(OnTextureScaleChanged);
 
         //SaveButton.onClick.AddListener(funnel.Save);
         //LoadButton.onClick.AddListener(funnel.Load);
@@ -47,25 +50,31 @@ public class FunnelUIManager : MonoBehaviour
 
     public void OnTopRadiusChanged(float value)
     {
-        funnel.topRadius = value;
+        funnel.cy1_topDiameter = value;
+        funnel.GenerateMesh();
+    }
+
+    public void OnConnectionRadiusChanged(float value)
+    {
+        funnel.ConnectionDiameter = value;
         funnel.GenerateMesh();
     }
 
     public void OnBottomRadiusChanged(float value)
     {
-        funnel.bottomRadius = value;
+        funnel.cy2_bottomDiameter = value;
         funnel.GenerateMesh();
     }
 
-    public void OnConeHeightChanged(float value)
+    public void Oncy1_HeightChanged(float value)
     {
-        funnel.coneHeight = value;
+        funnel.cy1_height = value;
         funnel.GenerateMesh();
     }
 
-    public void OnTubeHeightChanged(float value)
+    public void Oncy2_HeightChanged(float value)
     {
-        funnel.tubeHeight = value;
+        funnel.cy2_height = value;
         funnel.GenerateMesh();
     }
 
@@ -83,8 +92,8 @@ public class FunnelUIManager : MonoBehaviour
 
     public void OnTextureScaleChanged(float value)
     {
-        funnel.textureScale = value;
-        funnel.ApplyTextureScale();
+        //funnel.textureScale = value;
+        //funnel.ApplyTextureScale();
     }
 
 }
