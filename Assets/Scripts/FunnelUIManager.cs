@@ -1,7 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
-
 using System.IO;
 
 public class FunnelUIManager : MonoBehaviour
@@ -43,6 +42,7 @@ public class FunnelUIManager : MonoBehaviour
         cy2_HeightSlider.value = funnel.cy2_height;
         thicknessSlider.value = funnel.thickness;
         segmentsSlider.value = funnel.segments;
+        textureScaleSlider.value = funnel.textureScale;
 
         // Add slider listeners
         topRadiusSlider.onValueChanged.AddListener(OnTopRadiusChanged);
@@ -52,6 +52,7 @@ public class FunnelUIManager : MonoBehaviour
         cy2_HeightSlider.onValueChanged.AddListener(Oncy2_HeightChanged);
         thicknessSlider.onValueChanged.AddListener(OnThicknessChanged);
         segmentsSlider.onValueChanged.AddListener(OnSegmentsChanged);
+        textureScaleSlider.onValueChanged.AddListener(OnTextureScaleChanged);
 
         // Add button listeners
         SaveButton.onClick.AddListener(OnSaveClicked);
@@ -101,7 +102,7 @@ public class FunnelUIManager : MonoBehaviour
 
         // Save configuration
         funnel.SaveCurrentConfiguration(meshObjPath, jsonPath);
-        Debug.Log($"Configuration saved to: {outputDirectory}");
+        Debug.Log($"Configuration saved: {fileName}");
     }
 
     /// <summary>
@@ -117,7 +118,8 @@ public class FunnelUIManager : MonoBehaviour
             return;
         }
 
-        // Build file path using the output directory
+        // Build file path
+        string persistentPath = Application.persistentDataPath;
         string jsonPath = Path.Combine(outputDirectory, fileName + ".json");
 
         // Check if the file exists before attempting to load
@@ -129,7 +131,7 @@ public class FunnelUIManager : MonoBehaviour
 
         // Load configuration
         funnel.LoadConfiguration(jsonPath);
-        Debug.Log($"Configuration loaded from: {outputDirectory}");
+        Debug.Log($"Configuration loaded: {fileName}");
 
         // Update UI sliders to reflect loaded values
         UpdateSlidersFromFunnel();
@@ -147,6 +149,7 @@ public class FunnelUIManager : MonoBehaviour
         cy2_HeightSlider.value = funnel.cy2_height;
         thicknessSlider.value = funnel.thickness;
         segmentsSlider.value = funnel.segments;
+        textureScaleSlider.value = funnel.textureScale;
     }
 
     public void OnTopRadiusChanged(float value)
@@ -193,7 +196,7 @@ public class FunnelUIManager : MonoBehaviour
 
     public void OnTextureScaleChanged(float value)
     {
-        //funnel.textureScale = value;
-        //funnel.ApplyTextureScale();
+        funnel.ApplyTextureScale(value);
+        Debug.Log($"Texture scale changed to: {value}");
     }
 }

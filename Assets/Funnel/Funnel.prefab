@@ -53,7 +53,8 @@ MonoBehaviour:
   ConnectionDiameter: 1
   thickness: 0.2
   segments: 32
-  material: {fileID: 2100000, guid: e72ff5d16485c144e8160f1a22396031, type: 2}
+  material: {fileID: 2100000, guid: 1024896c050cfd3468ed2630c5ec6f66, type: 2}
+  textureScale: 1
 --- !u!33 &5245753809425555800
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -87,7 +88,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: e72ff5d16485c144e8160f1a22396031, type: 2}
+  - {fileID: 2100000, guid: 1024896c050cfd3468ed2630c5ec6f66, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
