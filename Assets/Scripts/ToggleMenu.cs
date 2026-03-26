@@ -1,4 +1,5 @@
 using System.Collections;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -7,6 +8,7 @@ public class ToggleMenu : MonoBehaviour
     [Header("Setup")]
     [SerializeField] private RectTransform sideBar;
     [SerializeField] private Toggle toggleButton;
+    [SerializeField] private TMP_Text toggleButtonText;
 
 
     [Header("Size Controls")]
@@ -54,6 +56,14 @@ public class ToggleMenu : MonoBehaviour
 
     private void OnToggleValueChanged(bool isOn)
     {
+        if(isOn)
+        {
+            toggleButtonText.SetText("<");
+        }
+        else
+        {
+            toggleButtonText.SetText(">");
+        }
         if (_animationRoutine != null)
         {
             StopCoroutine(_animationRoutine);
